@@ -205,7 +205,7 @@ export const InfoRow = ({ children }) => html`<div class="rf-info-row"><span cla
    the words are text, each with Figma's stroke outside the letters and its shadow (Outlined). The foxes are Figma's art whole (cut at the
    banner's edge) in three pieces of the same size, which put back together are the art: the left fox, the right fox (cut between their
    palms) and the lines over the high five (banner-fox-left, -right, -spark). It moves (referral.css): the rays flicker and sway, the
-   foxes lean apart and high-five again with the lines flashing, and the amount flashes now and then. */
+   foxes lean apart, high-five with the lines flashing and hold it, and the amount flashes now and then. */
 const BANNER = { Invite: "hero", Friends: "friends", Claim: "ready", Welcome: "gift" };
 // a text with a stroke outside its letters and a shadow, as Figma draws it: the shadow (a copy, moved down), the stroke (a copy with a
 // stroke twice as wide, under the letters) and the letters on top. referral.css styles the three per text.
