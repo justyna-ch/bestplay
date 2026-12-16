@@ -199,19 +199,27 @@ export const InfoRow = ({ children }) => html`<div class="rf-info-row"><span cla
 
 /* Referral/Home banner, on the Home under Double Your Coins and the streak, over the card. Four faces (Kind): Invite, the invitation; Friends, friends
    who are playing; Claim, a reward to claim (the red Count in the corner); Welcome, the welcome bonus of a friend's code. It sits on the
-   Home, so its pieces are placed in the Home's units with Figma's numbers. */
+   Home, so its pieces are placed in the Home's units with Figma's numbers.
+   Kind=Invite is the new banner of "Home · invite" (file KbF0uU4Org4RbhYDTtRJLi, Bestplay_tests), 1038 x 325: its background (the
+   gradient, the rays and the glow), the foxes (cut at the banner's edge) and the cash are pictures (banner-bg, banner-foxes, banner-cash);
+   the words are text, each with Figma's stroke outside the letters and its shadow (Outlined). */
 const BANNER = { Invite: "hero", Friends: "friends", Claim: "ready", Welcome: "gift" };
+// a text with a stroke outside its letters and a shadow, as Figma draws it: the shadow (a copy, moved down), the stroke (a copy with a
+// stroke twice as wide, under the letters) and the letters on top. referral.css styles the three per text.
+const Outlined = ({ cls, style, text }) => html`<span class=${"t rf-ol " + cls} style=${style}><span class="sd">${text}</span><span class="sk">${text}</span><span class="tx">${text}</span></span>`;
 export function HomeBanner({ kind = "Invite", eyebrow = "Invite a friend, get", amount = "$20", perFriend = "PER\nFRIEND", caption = "Paid in cash as they play", title = "", text = "", count = "1", label, swap = false, onOpen = noop }) {
   const face = kind === "Invite"
     ? html`
-      <span class="t" style="--x:55;--y:33;--fs:36">${eyebrow}</span>
-      <span class="t" style="--x:55;--y:83.5;--fs:100">${amount}</span>
-      <span class="t" style="--x:272.9;--y:101.5;--fs:36">${lines(perFriend)}</span>
-      <img class="f" style="--x:55;--y:218;--w:55;--h:38.5" src=${H("cash.webp")} alt="" />
-      <span class="t" style="--x:123.7;--y:215;--fs:36">${caption}</span>`
+      <img class="f" style="--x:0;--y:0;--w:1038;--h:325" src=${R("banner-bg.webp")} alt="" />
+      <img class="f duo" style="--x:576;--y:0;--w:462;--h:325" src=${R("banner-foxes.webp")} alt="" />
+      <${Outlined} cls="rf-eyebrow" style="--x:41;--y:11" text=${eyebrow} />
+      <span class="rf-amtrow" style="--x:41;--y:77"><${Outlined} cls="rf-amt" text=${amount} /><span class="rf-per">${lines(perFriend)}</span></span>
+      <span class="f rf-paid" style="--x:22;--y:249;--w:512;--h:54"></span>
+      <img class="f" style="--x:31.1;--y:253.2;--w:81;--h:59.5" src=${R("banner-cash.webp")} alt="" />
+      <span class="t rf-cap" style="--x:121;--y:252">${caption}</span>`
     : html`${kind === "Claim" && html`<span class="f rf-count" style="--x:27.5;--y:22;--w:60.5;--h:60.5" aria-hidden="true">${count}</span>`}<span class="rf-bt"><b>${title}</b><span>${text}</span></span>`;
   return html`<button class=${"hm-btn hm-sec hm-invite " + BANNER[kind] + (swap ? " swap" : "")} aria-label=${label || [eyebrow, amount, title, text].join(" ")} onClick=${press(onOpen)}>
-    <img class="f duo" style="--x:667.8;--y:-41.2;--w:390;--h:376.5" src=${R("fox-duo.webp")} alt="" />
+    ${kind !== "Invite" && html`<img class="f duo" style="--x:667.8;--y:-41.2;--w:390;--h:376.5" src=${R("fox-duo.webp")} alt="" />`}
     ${face}
   </button>`;
 }
