@@ -41,25 +41,19 @@
 /* the high five, 3.6 s: the foxes stand palm to palm (Figma's pose), lean apart from their feet, hold, swing back in fast, meet with a
    little recoil, and the lines over their palms pop as they meet. Each fox turns around the middle of its feet (the left one's at 32% of
    the picture, the right one's at 73%); the lines grow from the palms. At rest (reduced motion) it is Figma's picture. */
-.hm-invite .rf-fox { animation: rf-five 4.2s cubic-bezier(.45, 0, .55, 1) infinite; }
-.hm-invite .rf-fox.l { transform-origin: 32% 100%; --lean: -5deg; --dx: -1.2%; }
-.hm-invite .rf-fox.r { transform-origin: 73% 100%; --lean: 5deg; --dx: 1.2%; }
-/* Palms together, breathing; a small dip as they pull apart, a lean with the weight going out, a quicker swing in, a soft dip
-   together at the hit, and they hold it. */
+.hm-invite .rf-fox { animation: rf-five 5s infinite, rf-breathe 1.25s ease-in-out infinite alternate; }
+.hm-invite .rf-fox.l { transform-origin: 32% 100%; --lean: -5deg; }
+.hm-invite .rf-fox.r { transform-origin: 73% 100%; --lean: 5deg; }
+/* Two moves laid over each other, each one smooth: a slow lean apart and back in to palms together, held (rf-five), and a soft rise
+   and fall, the same on both foxes so the palms stay together (rf-breathe). */
 @keyframes rf-five {
-  0% { rotate: 0deg; translate: 0 0; }
-  10% { rotate: 0deg; translate: 0 -.5%; }
-  20% { rotate: calc(var(--lean) * .2); translate: 0 .6%; }
-  42% { rotate: var(--lean); translate: var(--dx) -.4%; }
-  51% { rotate: calc(var(--lean) * .9); translate: var(--dx) -.6%; animation-timing-function: cubic-bezier(.5, 0, .95, .65); }
-  62% { rotate: 0deg; translate: 0 0; animation-timing-function: ease-out; }
-  67% { rotate: 0deg; translate: 0 1%; }
-  78% { rotate: 0deg; translate: 0 -.3%; }
-  90% { rotate: 0deg; translate: 0 .2%; }
-  100% { rotate: 0deg; translate: 0 0; }
+  0%, 18% { rotate: 0deg; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  46% { rotate: var(--lean); animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+  64%, 100% { rotate: 0deg; }
 }
-.hm-invite .rf-spark { transform-origin: 52.8% 27%; animation: rf-spark 4.2s ease-out infinite; }
-@keyframes rf-spark { 0%, 61% { opacity: 0; scale: .5; } 66% { opacity: 1; scale: 1.2; } 76% { opacity: 1; scale: 1; } 92%, 100% { opacity: 0; scale: 1; } }
+@keyframes rf-breathe { from { translate: 0 -.4%; } to { translate: 0 .4%; } }
+.hm-invite .rf-spark { transform-origin: 52.8% 27%; animation: rf-spark 5s ease-out infinite; }
+@keyframes rf-spark { 0%, 62% { opacity: 0; scale: .5; } 67% { opacity: 1; scale: 1.15; } 78% { opacity: 1; scale: 1; } 94%, 100% { opacity: 0; scale: 1; } }
 .hm-invite .rf-amt .tx { background-image: linear-gradient(105deg, var(--p-alpha-white-0) 40%, var(--p-white) 50%, var(--p-alpha-white-0) 60%), linear-gradient(180deg, var(--p-yellow-100) 17.6%, var(--p-amber-200) 94.6%);
   background-size: 250% 100%, 100% 100%; background-repeat: no-repeat; background-position: 150% 0, 0 0; animation: rf-shine 4.5s ease-in-out infinite; }
 @keyframes rf-shine { 0%, 72% { background-position: 150% 0, 0 0; } 92%, 100% { background-position: -50% 0, 0 0; } }
