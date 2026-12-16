@@ -200,9 +200,10 @@ export const InfoRow = ({ children }) => html`<div class="rf-info-row"><span cla
 /* Referral/Home banner, on the Home under Double Your Coins and the streak, over the card. Four faces (Kind): Invite, the invitation; Friends, friends
    who are playing; Claim, a reward to claim (the red Count in the corner); Welcome, the welcome bonus of a friend's code. It sits on the
    Home, so its pieces are placed in the Home's units with Figma's numbers.
-   Kind=Invite is the new banner of "Home · invite" (file KbF0uU4Org4RbhYDTtRJLi, Bestplay_tests), 1038 x 325: its background (the
-   gradient, the rays and the glow), the foxes (cut at the banner's edge) and the cash are pictures (banner-bg, banner-foxes, banner-cash);
-   the words are text, each with Figma's stroke outside the letters and its shadow (Outlined). */
+   Kind=Invite is the new banner of "Home · invite" (file KbF0uU4Org4RbhYDTtRJLi, Bestplay_tests), 1038 x 325: its gradient (banner-bg),
+   the rays and the glow over it (banner-rays, Figma's "fx", whole: the banner cuts it), the foxes (banner-foxes, Figma's art whole, cut at
+   the banner's edge) and the cash (banner-cash) are pictures; the words are text, each with Figma's stroke outside the letters and its
+   shadow (Outlined). It moves (referral.css): the rays flicker and sway, the foxes bob, and the amount flashes now and then. */
 const BANNER = { Invite: "hero", Friends: "friends", Claim: "ready", Welcome: "gift" };
 // a text with a stroke outside its letters and a shadow, as Figma draws it: the shadow (a copy, moved down), the stroke (a copy with a
 // stroke twice as wide, under the letters) and the letters on top. referral.css styles the three per text.
@@ -211,7 +212,8 @@ export function HomeBanner({ kind = "Invite", eyebrow = "Invite a friend, get", 
   const face = kind === "Invite"
     ? html`
       <img class="f" style="--x:0;--y:0;--w:1038;--h:325" src=${R("banner-bg.webp")} alt="" />
-      <img class="f duo" style="--x:576;--y:0;--w:462;--h:325" src=${R("banner-foxes.webp")} alt="" />
+      <img class="f rf-rays" style="--x:66;--y:-248;--w:1316;--h:813" src=${R("banner-rays.webp")} alt="" />
+      <img class="f duo rf-foxes" style="--x:581;--y:-55;--w:452;--h:436" src=${R("banner-foxes.webp")} alt="" />
       <${Outlined} cls="rf-eyebrow" style="--x:41;--y:11" text=${eyebrow} />
       <span class="rf-amtrow" style="--x:41;--y:77"><${Outlined} cls="rf-amt" text=${amount} /><span class="rf-per">${lines(perFriend)}</span></span>
       <span class="f rf-paid" style="--x:22;--y:249;--w:512;--h:54"></span>
