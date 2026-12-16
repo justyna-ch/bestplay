@@ -32,14 +32,34 @@
 .hm-invite .rf-per { font: 700 calc(42 * var(--u)) / 1.26 var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif); letter-spacing: -.04em; color: var(--p-navy-200); white-space: pre; }
 .hm-invite .rf-paid { border-radius: calc(26 * var(--u)); background: linear-gradient(90deg, var(--p-alpha-white-40) 0%, var(--p-cyan-200) 100%); }
 /* It moves: the rays flicker (rf-flicker, uneven, like a light) and sway a few degrees around the point they come from (rf-sway); the
-   foxes bob and lean from their feet (rf-bob); the amount flashes every few seconds, a shine across the letters (rf-shine). (Not a
+   foxes high-five (rf-five, rf-spark, below); the amount flashes every few seconds, a shine across the letters (rf-shine). (Not a
    scale on the amount: a transform over its text clipped gradient makes Chrome draw the letters faded.) The banner keeps them inside its corners (isolation, for Safari). Under reduced motion none of it runs (the end of the file). */
 :is(.screen.home, .screen.hp) .hm-invite.hero { isolation: isolate; }
 .hm-invite .rf-rays { pointer-events: none; transform-origin: 49.5% 55%; animation: rf-flicker 3.4s linear infinite, rf-sway 9s ease-in-out infinite alternate; }
 @keyframes rf-flicker { 0%, 100% { opacity: 1; } 12% { opacity: .72; } 18% { opacity: .95; } 31% { opacity: .8; } 46% { opacity: 1; } 58% { opacity: .68; } 63% { opacity: .9; } 79% { opacity: .78; } 88% { opacity: 1; } }
 @keyframes rf-sway { from { rotate: -4deg; } to { rotate: 4deg; } }
-.hm-invite .rf-foxes { transform-origin: 50% 100%; animation: rf-bob 2.8s ease-in-out infinite; }
-@keyframes rf-bob { 0%, 100% { transform: translateY(0) rotate(0); } 25% { transform: translateY(calc(-9 * var(--u))) rotate(-1.2deg); } 50% { transform: translateY(0) rotate(0); } 75% { transform: translateY(calc(-9 * var(--u))) rotate(1.2deg); } }
+/* the high five, 3.6 s: the foxes stand palm to palm (Figma's pose), lean apart from their feet, hold, swing back in fast, meet with a
+   little recoil, and the lines over their palms pop as they meet. Each fox turns around the middle of its feet (the left one's at 32% of
+   the picture, the right one's at 73%); the lines grow from the palms. At rest (reduced motion) it is Figma's picture. */
+.hm-invite .rf-fox { animation: rf-five 4.2s cubic-bezier(.45, 0, .55, 1) infinite; }
+.hm-invite .rf-fox.l { transform-origin: 32% 100%; --lean: -5deg; --dx: -1.2%; }
+.hm-invite .rf-fox.r { transform-origin: 73% 100%; --lean: 5deg; --dx: 1.2%; }
+/* Palms together, breathing; a small dip as they pull apart, a lean with the weight going out, a quicker swing in, a soft dip
+   together at the hit, and they hold it. */
+@keyframes rf-five {
+  0% { rotate: 0deg; translate: 0 0; }
+  10% { rotate: 0deg; translate: 0 -.5%; }
+  20% { rotate: calc(var(--lean) * .2); translate: 0 .6%; }
+  42% { rotate: var(--lean); translate: var(--dx) -.4%; }
+  51% { rotate: calc(var(--lean) * .9); translate: var(--dx) -.6%; animation-timing-function: cubic-bezier(.5, 0, .95, .65); }
+  62% { rotate: 0deg; translate: 0 0; animation-timing-function: ease-out; }
+  67% { rotate: 0deg; translate: 0 1%; }
+  78% { rotate: 0deg; translate: 0 -.3%; }
+  90% { rotate: 0deg; translate: 0 .2%; }
+  100% { rotate: 0deg; translate: 0 0; }
+}
+.hm-invite .rf-spark { transform-origin: 52.8% 27%; animation: rf-spark 4.2s ease-out infinite; }
+@keyframes rf-spark { 0%, 61% { opacity: 0; scale: .5; } 66% { opacity: 1; scale: 1.2; } 76% { opacity: 1; scale: 1; } 92%, 100% { opacity: 0; scale: 1; } }
 .hm-invite .rf-amt .tx { background-image: linear-gradient(105deg, var(--p-alpha-white-0) 40%, var(--p-white) 50%, var(--p-alpha-white-0) 60%), linear-gradient(180deg, var(--p-yellow-100) 17.6%, var(--p-amber-200) 94.6%);
   background-size: 250% 100%, 100% 100%; background-repeat: no-repeat; background-position: 150% 0, 0 0; animation: rf-shine 4.5s ease-in-out infinite; }
 @keyframes rf-shine { 0%, 72% { background-position: 150% 0, 0 0; } 92%, 100% { background-position: -50% 0, 0 0; } }
@@ -364,6 +384,6 @@ button.rf-claim:focus-visible { outline: 2px solid var(--p-blue-550); outline-of
 .rfx .rf-pchev { overflow: visible; fill: none; stroke: var(--p-white); stroke-width: calc(4.9 * var(--u)); stroke-linecap: round; stroke-linejoin: round; }
 
 @media (prefers-reduced-motion: reduce) {
-  .hm-invite .rf-rays, .hm-invite .rf-foxes, .hm-invite .rf-amt .tx { animation: none !important; }
+  .hm-invite .rf-rays, .hm-invite .rf-fox, .hm-invite .rf-spark, .hm-invite .rf-amt .tx { animation: none !important; }
   .screen.rf *, .rfx *, .rfx *::before, .rfx *::after, .hm-invite { animation-duration: 1ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; transition-delay: 0ms !important; }
 }
